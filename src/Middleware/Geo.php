@@ -259,7 +259,7 @@ class Geo extends Middleware
             curl_setopt($ch, CURLOPT_TIMEOUT, 3);
             curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
             $content = curl_exec($ch);
-            curl_close($ch);
+            unset($ch);
 
             $response = json_decode($content);
         } catch (\ErrorException $e) {
