@@ -24,6 +24,7 @@ abstract class Middleware
         if ($this->skip($request)) {
             return $next($request);
         }
+
         if ($this->check($this->getPatterns())) {
             return $this->respond(config('firewall.responses.block'));
         }

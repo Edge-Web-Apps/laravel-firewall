@@ -3,10 +3,9 @@
 namespace Akaunting\Firewall\Middleware;
 
 use Akaunting\Firewall\Abstracts\Middleware;
+use App\Models\GeolocationSecurity;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
-
-use App\Models\GeolocationSecurity;
 
 class Geo extends Middleware
 {
@@ -89,7 +88,7 @@ class Geo extends Middleware
     protected function getLocation()
     {
         $location = new \stdClass();
-        $location->continent = $location->country = $location->region = $location->city = $location->proxy = $location->hosting = null;
+        $location->continent = $location->country = $location->region = $location->city = null;
 
         $service = config('firewall.middleware.' . $this->middleware . '.service');
 
